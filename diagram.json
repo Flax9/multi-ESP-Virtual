@@ -1,8 +1,38 @@
 {
   "version": 1,
-  "author": "Furqon A.",
+  "author": "Kelompok 6 FTS",
   "editor": "wokwi",
-  "parts": [ { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} } ],
-  "connections": [ [ "esp:TX", "$serialMonitor:RX", "", [] ], [ "esp:RX", "$serialMonitor:TX", "", [] ] ],
-  "dependencies": {}
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "master", "top": 0, "left": 300, "attrs": { "firmware": ".pio/build/master/firmware.bin", "elf": ".pio/build/master/firmware.elf" } },
+    
+    { "type": "board-esp32-devkit-v1", "id": "node_a", "top": -300, "left": -200, "attrs": { "firmware": ".pio/build/node/firmware.bin", "elf": ".pio/build/node/firmware.elf" } },
+    { "type": "wokwi-potentiometer", "id": "pot_a", "top": -320, "left": -350, "attrs": {} },
+    
+    { "type": "board-esp32-devkit-v1", "id": "node_b", "top": 0, "left": -200, "attrs": { "firmware": ".pio/build/node/firmware.bin", "elf": ".pio/build/node/firmware.elf" } },
+    { "type": "wokwi-potentiometer", "id": "pot_b", "top": -20, "left": -350, "attrs": {} },
+    
+    { "type": "board-esp32-devkit-v1", "id": "node_c", "top": 300, "left": -200, "attrs": { "firmware": ".pio/build/node/firmware.bin", "elf": ".pio/build/node/firmware.elf" } },
+    { "type": "wokwi-potentiometer", "id": "pot_c", "top": 280, "left": -350, "attrs": {} }
+  ],
+  "connections": [
+    [ "pot_a:VCC", "node_a:3V3", "red", [ "v0" ] ],
+    [ "pot_a:GND", "node_a:GND.2", "black", [ "v0" ] ],
+    [ "pot_a:SIG", "node_a:D34", "purple", [ "v0" ] ],
+
+    [ "pot_b:VCC", "node_b:3V3", "red", [ "v0" ] ],
+    [ "pot_b:GND", "node_b:GND.2", "black", [ "v0" ] ],
+    [ "pot_b:SIG", "node_b:D34", "purple", [ "v0" ] ],
+
+    [ "pot_c:VCC", "node_c:3V3", "red", [ "v0" ] ],
+    [ "pot_c:GND", "node_c:GND.2", "black", [ "v0" ] ],
+    [ "pot_c:SIG", "node_c:D34", "purple", [ "v0" ] ],
+
+    [ "node_a:GND.1", "master:GND.2", "black", [ "h50", "v300" ] ],
+    [ "node_b:GND.1", "master:GND.2", "black", [ "h70", "v30" ] ],
+    [ "node_c:GND.1", "master:GND.2", "black", [ "h90", "v-280" ] ],
+
+    [ "node_a:D15", "master:D32", "green", [ "h110", "v320" ] ],
+    [ "node_b:D15", "master:D33", "blue", [ "h130", "v30" ] ],
+    [ "node_c:D15", "master:D35", "orange", [ "h150", "v-260" ] ]
+  ]
 }
